@@ -18,7 +18,7 @@
 :root{color-scheme:light;--bg:#fff;--ink:#2a1608;--sub:#6a5646;--red:#e0352b;--red2:#b8241c;--yel:#ffb800;--yel2:#e89400;--brn:#4a2400;--org:#f39a2b;--grn:#2e9b5c;--sky:#fff6dc;--line:#efe4cf}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
@@ -36,7 +36,7 @@ html[lang=ko] .en,html[lang=en] .ko{display:none!important}
 .lang{border:1.5px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:4px 12px;font:600 13px "Noto Sans KR",sans-serif;cursor:pointer}
 .lang:hover{background:var(--yel);color:var(--brn);border-color:var(--yel)}
 /* hero */
-.hero{background:var(--yel);color:var(--ink);padding-top:clamp(28px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero{background:var(--yel);color:var(--ink);padding:clamp(28px,4vw,56px) max(5vw,20px) 0;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:end}
 .hero-text{padding-bottom:clamp(40px,6vw,96px)}
 .kicker{display:inline-block;background:var(--brn);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
