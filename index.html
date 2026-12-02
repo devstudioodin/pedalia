@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDALIA · STUDIO ODIN</title>
+<meta name="description" content="PEDALIA — 집에 있는 실내자전거와 안드로이드 태블릿으로 즐기는 캐주얼 엑서게임. 개발사 ㈜스튜디오오딘.">
+<!-- Google Search Console 'HTML 태그' 방식으로 인증할 때는 여기에 meta 태그를 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE occasion: a game's launch page, bright and friendly, never medical
+   IDEA the game's own logo: golden-yellow letters with a brown outline, Ria's red jacket, Dandy's green bandana
+   PICTURE a tablet on a bike handlebar showing the real trip screen, Ria cheering and Dandy leaping out of it
+   COLOUR logo yellow #ffb800 (dominant field), outline brown #4a2400 (ink, nav), jacket red #e0352b (accent), bandana green #2e9b5c
+   TYPE Jua display + Noto Sans KR text
+   LAYOUT laptop: yellow hero band, logo title top-left, tablet scene right; phone: title, scene, buttons */
+:root{color-scheme:light;--bg:#fff;--ink:#2a1608;--sub:#6a5646;--red:#e0352b;--red2:#b8241c;--yel:#ffb800;--yel2:#e89400;--brn:#4a2400;--org:#f39a2b;--grn:#2e9b5c;--sky:#fff6dc;--line:#efe4cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+html[lang=ko] .en,html[lang=en] .ko{display:none!important}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:var(--brn);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Jua,sans-serif;font-size:20px}
+.brand img{width:30px;filter:brightness(0) invert(1)}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;opacity:.92}
+.links a:hover{opacity:1;text-decoration:underline}
+.lang{border:1.5px solid #fff;background:transparent;color:#fff;border-radius:99px;padding:4px 12px;font:600 13px "Noto Sans KR",sans-serif;cursor:pointer}
+.lang:hover{background:var(--yel);color:var(--brn);border-color:var(--yel)}
+/* hero */
+.hero{background:var(--yel);color:var(--ink);padding-top:clamp(28px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero-text{padding-bottom:clamp(40px,6vw,96px)}
+.kicker{display:inline-block;background:var(--brn);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.hero h1{margin:18px 0 12px;font-size:clamp(26px,2.8vw,36px);color:var(--brn)}
+.hero h1 img{width:min(100%,460px);margin:0 0 10px -6px;filter:drop-shadow(0 6px 0 rgba(74,36,0,.18))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero p{font-size:clamp(16px,1.6vw,19px);max-width:30em;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:2.5px solid var(--brn)}
+.btn.solid{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 4px 0 var(--red2)}
+.btn.solid:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{color:var(--brn)}
+.btn.ghost:hover{background:rgba(74,36,0,.08)}
+.soon{font-size:14px;margin-top:14px;opacity:.9}
+.scene{position:relative;padding:12px 8% 0}
+.tablet{position:relative;background:#141218;border-radius:26px;padding:14px;box-shadow:0 24px 0 -8px var(--yel2)}
+.tablet::after{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#3a3642}
+.tablet img{border-radius:14px;width:100%}
+.mount{width:38%;height:34px;margin:0 auto;background:#141218;border-radius:0 0 12px 12px}
+.bar{height:16px;background:#2a2730;border-radius:10px;margin:0 -4%}
+.ria{position:absolute;left:-4%;bottom:0;width:19%;z-index:2}
+.dandy{position:absolute;right:-1%;top:-2%;width:24%;z-index:2;animation:hop 2.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.dandy{animation:none}}
+/* sections */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.sec-head h2{font-size:clamp(32px,4vw,50px)}
+.sec-head p{margin:0;color:var(--sub);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border:2px solid var(--line);border-radius:20px;padding:22px;background:#fff}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--brn)!important;border:2.5px solid var(--brn);color:#fff;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:22px;margin-bottom:14px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0;color:var(--sub)}
+.step .tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--grn);background:#e7f5ec;border-radius:99px;padding:3px 10px}
+.trip{background:var(--sky)}
+.trip .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+.shot{border-radius:20px;overflow:hidden;border:6px solid var(--ink);background:var(--ink)}
+.trip ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.trip li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.trip li b{color:var(--red)}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.game{grid-column:span 2}
+.game:nth-child(4){grid-column:2 / span 2}
+.game{background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.game .pic{position:relative;background:var(--ink)}
+.game .pic img.cut{position:absolute;right:6px;bottom:-14px;width:30%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.game .body{padding:20px 20px 24px}
+.game h3{font-size:26px;margin-bottom:4px}
+.game .how{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:0;list-style:none;font-size:13px;font-weight:700}
+.game .how li{border-radius:99px;padding:3px 10px;background:#fdecea;color:var(--red2)}
+.game .how li.t{background:#eef3ff;color:#2d55b5}
+.game p{margin:8px 0 0;color:var(--sub)}
+.more{margin-top:18px;color:var(--sub);font-size:15px}
+.coach{background:var(--grn);color:#fff}
+.coach .cols div{color:var(--ink)}
+.coach .dset{box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.coach .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.coach h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:12px}
+.bubble{background:#fff;border-radius:22px;padding:18px 20px;position:relative;margin:14px 0;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.bubble b{color:var(--grn)}
+.bubble small{display:block;color:var(--sub);font-size:13px;margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.cols div{background:#fff;border-radius:18px;padding:16px 18px}
+.cols h3{font-size:21px;margin-bottom:4px}
+.cols p{margin:0;font-size:15px}
+.dset{margin-top:28px;background:#fff;border-radius:22px;padding:10px 14px}
+.modes .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mode{border-radius:22px;padding:26px;border:2px solid var(--line)}
+.mode.on{background:var(--brn);color:#fff;border-color:var(--brn)}
+.mode h3{font-size:28px;margin-bottom:8px}
+.mode ul{margin:12px 0 0;padding-left:20px}
+.mode li{margin:4px 0}
+.mode.on li::marker{color:var(--yel)}
+.mode .pill{display:inline-block;border-radius:99px;font-size:13px;font-weight:700;padding:3px 12px;background:var(--yel);color:var(--brn)}
+.mode:not(.on) .pill{background:#e7f5ec;color:var(--grn)}
+.studio{background:var(--brn);color:#fff}
+.studio .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.studio h2{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+.studio p{color:#f1e3cf;margin:0 0 12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.facts div{border-top:3px solid var(--yel);padding-top:10px}
+.facts b{display:block;font-family:Jua,sans-serif;font-size:30px;font-weight:400}
+.facts span{font-size:14px;color:#e2cdb0}
+.contact{background:#5e3410;border-radius:22px;padding:24px}
+.contact h3{font-size:24px;margin-bottom:12px}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px}
+.contact dt{color:#e2cdb0}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.contact .btn{margin-top:18px;border-color:var(--red);background:var(--red);color:#fff}
+footer{background:#2a1405;color:#d8c2a4;font-size:13px;padding:28px max(5vw,16px)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+footer p{margin:2px 0}
+footer a{color:#fff}
+footer .fl{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){
+.hero .wrap,.trip .grid,.coach .grid,.studio .grid{grid-template-columns:minmax(0,1fr)}
+.hero-text{padding-bottom:8px}
+.sec-head{grid-template-columns:minmax(0,1fr)}
+.games{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.game,.game:nth-child(4){grid-column:auto}
+.coach .ria-pic{max-width:260px;margin:0 auto}
+}
+@media(max-width:720px){.links{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){
+.steps,.games,.modes .grid,.cols,footer .wrap{grid-template-columns:minmax(0,1fr)}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts b{font-size:24px}
+.scene{padding:8px 4% 0}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="메인 메뉴">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.webp" alt="">STUDIO ODIN</a>
+    <div class="links">
+      <a href="#how"><span class="ko">플레이 방법</span><span class="en">How to play</span></a>
+      <a href="#games"><span class="ko">스페셜 게임</span><span class="en">Special games</span></a>
+      <a href="#coach"><span class="ko">AI 코치 댄디</span><span class="en">AI coach Dandy</span></a>
+      <a href="#studio"><span class="ko">회사 소개</span><span class="en">Studio</span></a>
+    </div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="kicker"><span class="ko">실내자전거 엑서게임</span><span class="en">Indoor-bike exergame</span></span>
+      <h1><img src="pedalia-logo.webp" alt="PEDALIA"><span class="ko">페달을 밟으면 모험이 시작됩니다</span><span class="en">Pedal, and the adventure begins</span></h1>
+      <p class="ko">집에 있는 실내자전거와 안드로이드 태블릿만 있으면 됩니다. 리아와 강아지 코치 댄디와 함께 동화 같은 마을을 달리고, 길에서 만나는 스페셜 게임을 페달로 즐기세요.</p>
+      <p class="en">All you need is the indoor bike you already have and an Android tablet. Ride through storybook towns with Ria and her corgi coach Dandy, and play special games along the way with your pedals.</p>
+      <div class="cta">
+        <a class="btn solid" href="#how"><span class="ko">플레이 방법 보기</span><span class="en">See how it works</span></a>
+        <a class="btn ghost" href="#contact"><span class="ko">문의하기</span><span class="en">Contact us</span></a>
+      </div>
+      <div class="soon"><span class="ko">Google Play 출시 준비 중 · Android 태블릿</span><span class="en">Coming soon to Google Play · Android tablets</span></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <img class="dandy" src="dandy-jump.webp" alt="">
+      <div class="tablet"><img src="trip.webp" alt=""></div>
+      <div class="mount"></div>
+      <div class="bar"></div>
+      <img class="ria" src="ria-cheer.webp" alt="">
+    </div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="ko">3단계면 바로 시작</span><span class="en">Ready in three steps</span></h2>
+      <p class="ko">비싼 전용 장비나 복잡한 설정이 필요 없습니다. 페달링이 곧 게임 조작이고, 터치는 가끔만 씁니다.</p>
+      <p class="en">No expensive dedicated gear or complicated setup. Pedalling is the controller; the touchscreen is only used now and then.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div>
+        <h3><span class="ko">태블릿을 거치하세요</span><span class="en">Mount your tablet</span></h3>
+        <p class="ko">실내자전거 핸들이나 앞쪽에 안드로이드 태블릿을 세워 둡니다.</p>
+        <p class="en">Place an Android tablet on the handlebar or in front of your indoor bike.</p></div>
+      <div class="step"><div class="num">2</div>
+        <h3><span class="ko">케이던스 센서 연결</span><span class="en">Pair a cadence sensor</span></h3>
+        <p class="ko">블루투스 케이던스 센서를 연결하면 페달 속도(RPM)가 게임에 그대로 반영됩니다.</p>
+        <p class="en">Pair a Bluetooth cadence sensor and your pedalling speed (RPM) drives the game directly.</p>
+        <span class="tag"><span class="ko">센서가 없어도 가이드 모드로 플레이</span><span class="en">No sensor? Play in Guide mode</span></span></div>
+      <div class="step"><div class="num">3</div>
+        <h3><span class="ko">페달을 밟고 출발</span><span class="en">Start pedalling</span></h3>
+        <p class="ko">트립을 달리다 스페셜 게임을 만나면, 페달 속도와 가벼운 터치로 도전합니다.</p>
+        <p class="en">Ride the trip, and when a special game appears, take it on with your pedal speed and a light tap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band trip">
+  <div class="wrap">
+    <div class="grid">
+      <div class="shot"><img src="trip.webp" alt="PEDALIA 트립 모드 플레이 화면: 리아가 자전거를 타고 마법의 숲길을 달리고 강아지 댄디가 옆에서 함께 달린다" loading="lazy"></div>
+      <div>
+        <h2 style="font-size:clamp(32px,4vw,48px)"><span class="ko">트립 모드</span><span class="en">Trip mode</span></h2>
+        <p class="ko" style="color:var(--sub)">사실적인 라이딩 시뮬레이터가 아니라, 아케이드처럼 신나는 모험입니다.</p>
+        <p class="en" style="color:var(--sub)">Not a realistic riding simulator, but an arcade-style adventure.</p>
+        <ul>
+          <li><span class="dot">1</span><span class="ko"><b>목표 속도 구간</b>을 지키며 달리면 보석과 점수가 쌓입니다</span><span class="en">Stay in the <b>target pace zone</b> to collect gems and points</span></li>
+          <li><span class="dot">2</span><span class="ko"><b>도시 마을 · 마법의 숲 · 눈꽃 왕국 · 황금 모래 왕국</b>을 달립니다</span><span class="en">Ride through a <b>town, a magic forest, a snow kingdom and a golden desert</b></span></li>
+          <li><span class="dot">3</span><span class="ko">달리다 보면 <b>스페셜 게임</b>이 나타납니다</span><span class="en"><b>Special games</b> pop up along the way</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="games">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="ko">페달로 하는 스페셜 게임 5종</span><span class="en">Five special games you play with pedals</span></h2>
+      <p class="ko">보는 즉시 이해되는 규칙. 페달은 힘과 속도, 터치는 방향만 담당합니다.</p>
+      <p class="en">Rules you get at a glance. Pedals give power and speed; a tap just picks the direction.</p>
+    </div>
+    <div class="games" id="gameList"></div>
+    <p class="more"><span class="ko">모든 스페셜 게임은 2~3분, 게임오버 없이 끝까지 운동이 이어집니다.</span><span class="en">Every special game lasts 2–3 minutes with no game over, so the workout never stops.</span></p>
+  </div>
+</section>
+
+<section class="band coach" id="coach">
+  <div class="wrap">
+    <div class="grid">
+      <img class="ria-pic" src="dandy-jump.webp" alt="강아지 코치 댄디" loading="lazy">
+      <div>
+        <h2><span class="ko">옆에서 함께 달리는<br>AI 코치, 댄디</span><span class="en">Dandy, the AI coach<br>who runs beside you</span></h2>
+        <div class="bubble ko">"좋아요! 지금 속도 그대로 <b>목표 구간</b>이에요. 조금만 더 가 볼까요?"<small>라이딩 중 — 페달 속도에 맞춰 바로 응원하고 안내해요</small></div>
+        <div class="bubble en">"Nice! You're right in the <b>target zone</b>. Shall we keep it up a little longer?"<small>While riding — cheers and pace tips that react to your pedalling</small></div>
+        <div class="cols">
+          <div><h3><span class="ko">실시간 코칭</span><span class="en">Live coaching</span></h3>
+            <p class="ko">빠르면 천천히, 느리면 조금 더. 속도에 따라 댄디가 말을 걸어요.</p>
+            <p class="en">Too fast, ease off; too slow, push a bit. Dandy talks to you as your pace changes.</p></div>
+          <div><h3><span class="ko">AI 운동 디브리핑</span><span class="en">AI ride debrief</span></h3>
+            <p class="ko">라이딩이 끝나면 오늘의 운동 요약과 다음 라이딩 추천을 들려줘요.</p>
+            <p class="en">After each ride you get a summary of today's workout and a tip for the next one.</p></div>
+        </div>
+      </div>
+    </div>
+    <img class="dset" src="dandy-set.webp" alt="댄디의 여러 표정과 동작" loading="lazy">
+  </div>
+</section>
+
+<section class="band modes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="ko">센서가 있어도, 없어도</span><span class="en">With or without a sensor</span></h2>
+      <p class="ko">센서가 없는 자전거로도 바로 시작할 수 있고, 센서를 연결하면 더 정확하고 더 많은 보상을 받습니다.</p>
+      <p class="en">Start right away on any bike, or pair a sensor for precise tracking and extra rewards.</p>
+    </div>
+    <div class="grid">
+      <div class="mode on"><span class="pill"><span class="ko">센서 모드</span><span class="en">Sensor mode</span></span>
+        <h3 style="margin-top:12px"><span class="ko">페달 속도가 그대로 게임에</span><span class="en">Your real cadence, in the game</span></h3>
+        <ul class="ko"><li>블루투스 케이던스 센서로 실제 RPM 측정</li><li>운동 기록과 칼로리 추정을 정확하게</li><li>센서 사용자 추가 보상</li></ul>
+        <ul class="en"><li>Real RPM from a Bluetooth cadence sensor</li><li>Accurate workout records and calorie estimates</li><li>Extra rewards for sensor riders</li></ul></div>
+      <div class="mode"><span class="pill"><span class="ko">가이드 모드</span><span class="en">Guide mode</span></span>
+        <h3 style="margin-top:12px"><span class="ko">자전거만 있으면 OK</span><span class="en">Just your bike</span></h3>
+        <ul class="ko"><li>화면 안내에 맞춰 강도를 조절하며 페달링</li><li>같은 트립과 스페셜 게임을 그대로 즐기기</li><li>나중에 센서를 연결하면 바로 센서 모드로</li></ul>
+        <ul class="en"><li>Pedal along with on-screen intensity guides</li><li>Enjoy the same trips and special games</li><li>Switch to Sensor mode whenever you pair one</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band studio" id="studio">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>STUDIO ODIN</h2>
+        <p class="ko">㈜스튜디오오딘은 2014년 광주에서 시작한 게임·XR 콘텐츠 개발사입니다. VR 게임, 의료·교육용 시뮬레이션, 실감형 공연 콘텐츠를 만들어 왔고, 그 경험을 모아 누구나 즐길 수 있는 엑서게임 PEDALIA를 만들고 있습니다.</p>
+        <p class="en">STUDIO ODIN is a game and XR studio founded in Gwangju, Korea in 2014. We have built VR games, medical and education simulations and immersive performance content, and we are now bringing that experience to PEDALIA, an exergame for everyone.</p>
+        <div class="facts">
+          <div><b>2014</b><span class="ko">설립</span><span class="en">Founded</span></div>
+          <div><b>VR · XR</b><span class="ko">주력 분야</span><span class="en">Core field</span></div>
+          <div><b>Android</b><span class="ko">PEDALIA 플랫폼</span><span class="en">PEDALIA platform</span></div>
+        </div>
+      </div>
+      <div class="contact" id="contact">
+        <h3><span class="ko">문의</span><span class="en">Contact</span></h3>
+        <dl>
+          <dt><span class="ko">이메일</span><span class="en">Email</span></dt><dd><a href="mailto:studioodin@studioodin.com">studioodin@studioodin.com</a></dd>
+          <dt><span class="ko">전화</span><span class="en">Phone</span></dt><dd>+82 62-671-4954</dd>
+          <dt><span class="ko">주소</span><span class="en">Address</span></dt><dd><span class="ko">전남광주통합특별시 서구 시청로 41, 2211호</span><span class="en">Rm 2211, 41 Sicheong-ro, Seo-gu, Gwangju, Republic of Korea 61949</span></dd>
+        </dl>
+        <a class="btn" href="mailto:studioodin@studioodin.com?subject=PEDALIA%20%EB%AC%B8%EC%9D%98"><span class="ko">이메일 보내기</span><span class="en">Send an email</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b style="color:#fff">㈜스튜디오오딘 · STUDIO ODIN Co.,Ltd.</b></p>
+      <p><span class="ko">대표 박현옥 · 사업자등록번호 119-86-93826 · 전남광주통합특별시 서구 시청로 41, 2211호</span><span class="en">CEO Hyun Ok Park · Business Reg. No. 119-86-93826</span></p>
+      <p>studioodin@studioodin.com · +82 62-671-4954</p>
+      <p>© 2026 STUDIO ODIN Co.,Ltd.</p>
+    </div>
+    <div class="fl">
+      <a id="privacyLink" href="#"><span class="ko">개인정보처리방침</span><span class="en">Privacy policy</span></a>
+      <a href="#top"><span class="ko">맨 위로</span><span class="en">Back to top</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // 개인정보처리방침을 웹에 게시한 뒤 그 주소로 바꾸세요
+  const PRIVACY_URL = "https://app.notion.com/p/42169bd75b33808b9141f47044207bf5";
+  document.getElementById("privacyLink").href = PRIVACY_URL;
+
+  const games = [
+    {img:"sg1",cut:"ria-balloon",ko:["풍선 터뜨리기","페달로 바람을 넣으면 팡! 너무 세게 밟으면 풍선이 날아가요. 화살표로 자리를 옮기며 모두 터뜨리세요."],en:["Balloon Pop","Pedal to pump air in and pop! Pedal too hard and the balloon flies off. Use the arrows to move and pop them all."],p:["페달 = 바람 넣기","Pedal = pump"],t:["터치 = 좌우 이동","Tap = move"]},
+    {img:"sg2",cut:"ria-glider",ko:["수직 글라이드","페달 속도가 곧 높이예요. 빠르면 위로, 느리면 아래로 날며 하늘의 보석을 모으세요."],en:["Vertical Glide","Pedal speed is your altitude: faster to climb, slower to dip. Collect the gems in the sky."],p:["페달 = 높이","Pedal = altitude"],t:["보석 높이 맞추기","Match the gem height"]},
+    {img:"sg3",cut:"ria-tower",ko:["마법 수호 포탑","페달을 밟으면 포탑이 충전돼요. 터치로 방향을 돌려 마을로 오는 장난꾸러기 정령을 막아요."],en:["Magic Guard Tower","Pedalling charges the tower. Tap to turn it and stop the mischievous spirits heading for town."],p:["페달 = 충전","Pedal = charge"],t:["터치 = 회전","Tap = turn"]},
+    {img:"sg4",cut:"",ko:["택배 배송 작전","다리 건너 친구에게 택배를 배달해요. 목표 속도면 상자가 흔들리지 않아요. 바람과 가시몬스터는 터치로 버텨요."],en:["Parcel Delivery","Deliver a parcel across the bridge. Hold the target pace and the box stays steady; tap to brace against wind and spiky monsters."],p:["페달 = 균형","Pedal = balance"],t:["터치 = 버티기","Tap = brace"]},
+    {img:"sg5",cut:"",ko:["몬스터에게 탈출","장난꾸러기 몬스터가 줄을 잡아당겨요! 목표 속도로 버티며 타이밍에 맞춰 끝까지 당기면 탈출 성공."],en:["Monster Escape","A cheeky monster is pulling the rope! Hold the target pace, time your pulls and break free."],p:["페달 = 당기기","Pedal = pull"],t:["타이밍 터치","Timed taps"]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("gameList").innerHTML = games.map(g => `
+    <article class="game">
+      <div class="pic"><img src="${g.img}.webp" alt="${esc(g.ko[0])} 플레이 화면" loading="lazy">${g.cut?`<img class="cut" src="${g.cut}.webp" alt="">`:""}</div>
+      <div class="body">
+        <h3><span class="ko">${esc(g.ko[0])}</span><span class="en">${esc(g.en[0])}</span></h3>
+        <p class="ko">${esc(g.ko[1])}</p><p class="en">${esc(g.en[1])}</p>
+        <ul class="how"><li><span class="ko">${esc(g.p[0])}</span><span class="en">${esc(g.p[1])}</span></li><li class="t"><span class="ko">${esc(g.t[0])}</span><span class="en">${esc(g.t[1])}</span></li></ul>
+      </div>
+    </article>`).join("");
+
+  const btn = document.getElementById("langBtn");
+  const setLang = l => {
+    document.documentElement.lang = l;
+    btn.textContent = l === "ko" ? "EN" : "한국어";
+    try { localStorage.setItem("pedalia_lang", l); } catch (e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem("pedalia_lang"); } catch (e) {}
+  const first = saved || ((navigator.language || "ko").toLowerCase().startsWith("ko") ? "ko" : "en");
+  setLang(first);
+  btn.addEventListener("click", () => setLang(document.documentElement.lang === "ko" ? "en" : "ko"));
+}
+</script>
+</body>
+</html>
